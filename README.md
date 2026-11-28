@@ -1,1 +1,1 @@
-# dentalia-api
+# DentalCare-api
