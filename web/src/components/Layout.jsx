@@ -17,7 +17,7 @@ export default function Layout({ vista, setVista, usuario, onLogout, children })
           <div className="brand-logo">
             <div className="brand-icon">+</div>
             <div className="brand-text">
-              <h1>dentalia</h1>
+              <h1>DENTALCARE</h1>
               <span>CLÍNICA ODONTOLÓGICA</span>
             </div>
           </div>
@@ -59,7 +59,7 @@ export default function Layout({ vista, setVista, usuario, onLogout, children })
             <button className="logout-btn" title="Cerrar sesión" onClick={onLogout}>↪</button>
           </div>
 
-          <div className="sidebar-copyright">DENTALIA · GESTIÓN CLÍNICA</div>
+          <div className="sidebar-copyright">DENTALCARE · GESTIÓN CLÍNICA</div>
         </div>
       </aside>
 
