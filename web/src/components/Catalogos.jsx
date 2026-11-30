@@ -19,6 +19,34 @@ export default function Catalogos() {
   const formatoPrecio = (valor) =>
     new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(valor);
 
+  // Ajusta estos tres nombres para que coincidan con tus archivos en web/public/doctores
+  const fotosMujeres = [
+    '/doctores/mujer1.jpg',
+    '/doctores/mujer2.jpg',
+  ];
+  const fotosHombres = [
+    '/doctores/hombre1.jpg',
+  ];
+
+  let idxMujer = 0;
+  let idxHombre = 0;
+
+  const obtenerFoto = (nombre) => {
+    const texto = nombre.trim().toLowerCase();
+    const esMujer =
+      texto.startsWith('dra') ||
+      (!texto.startsWith('dr') && texto.split(' ')[0].endsWith('a'));
+
+    if (esMujer) {
+      const foto = fotosMujeres[idxMujer % fotosMujeres.length];
+      idxMujer++;
+      return foto;
+    }
+    const foto = fotosHombres[idxHombre % fotosHombres.length];
+    idxHombre++;
+    return foto;
+  };
+
   return (
     <div>
       <div className="page-header">
@@ -39,11 +67,15 @@ export default function Catalogos() {
       <div className="doctors-grid">
         {odontologos.map((doc) => {
           const estaActivo = doc.activo === 1 || doc.activo === true;
-          const iniciales = `${doc.nombre[0] || ''}${doc.apellido[0] || ''}`.toUpperCase();
           return (
             <div key={doc.id_odontologo} className="doctor-card">
               <div className="doctor-top">
-                <div className="doctor-avatar">{iniciales}</div>
+                <img
+                  src={obtenerFoto(doc.nombre)}
+                  alt={`${doc.nombre} ${doc.apellido}`}
+                  className="doctor-avatar"
+                  style={{ objectFit: 'cover' }}
+                />
                 <div>
                   <div className="doctor-name">{doc.nombre} {doc.apellido}</div>
                   <div className="doctor-spec">{doc.especialidad}</div>
